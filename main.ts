@@ -19,9 +19,12 @@ const parsed: unknown = JSON.parse(text);
 if (
   typeof parsed !== "object" ||
   parsed === null ||
-  !Array.isArray((parsed as { posts?: unknown }).posts)
+  !Array.isArray((parsed as { posts?: unknown }).posts) ||
+  !(parsed as { posts: unknown[] }).posts.every(
+    (entry) => typeof entry === "string",
+  )
 ) {
-  throw new Error("POSTS.json must be an object with a posts array");
+  throw new Error("POSTS.json must be an object with a posts array of strings");
 }
 
 mkdirSync(outputDir, { recursive: true });
